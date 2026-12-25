@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中日高清砖码_中日高清砖码技术解析_中日高清砖码行业资讯</title>
+<meta name="description" content="中日高清砖码是专注砖码高清识别与中日行业标准的品牌官网，提供中日高清砖码技术解析、案例资讯、标准指南与常见问题解答。">
+<meta name="keywords" content="中日高清砖码,砖码高清识别,中日砖码标准,高清砖码技术,砖码行业资讯">
+<meta name="author" content="中日高清砖码">
+<meta property="og:title" content="中日高清砖码_中日高清砖码技术解析_中日高清砖码行业资讯">
+<meta property="og:description" content="专注中日高清砖码的高清识别技术与行业标准服务，提供技术解析、案例资讯与标准指南。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --c-primary:#1f5f8b;
+  --c-primary-dark:#164866;
+  --c-accent:#e08a2e;
+  --c-accent-soft:#fdf1e2;
+  --c-ink:#1c2733;
+  --c-ink-soft:#4b5c6b;
+  --c-line:#dde5ec;
+  --c-bg:#f5f8fb;
+  --c-card:#ffffff;
+  --c-teal:#2a8c82;
+  --shadow:0 6px 24px rgba(28,39,51,.08);
+  --shadow-lg:0 14px 40px rgba(28,39,51,.14);
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--c-ink);
+  background:var(--c-bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--c-primary);text-decoration:none}
+a:hover{color:var(--c-accent)}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px;border-radius:4px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+
+/* header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--c-line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--c-primary-dark);letter-spacing:.5px}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--c-primary),var(--c-teal));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:var(--c-primary);color:#fff;border:0;border-radius:9px;
+  padding:.5rem .8rem;font-size:.95rem;cursor:pointer;
+}
+nav ul{list-style:none;display:flex;gap:.3rem;margin:0;padding:0}
+nav a{
+  display:block;padding:.5rem .85rem;border-radius:9px;color:var(--c-ink-soft);
+  font-weight:600;font-size:.95rem;transition:.22s;
+}
+nav a:hover,nav a:focus{background:var(--c-accent-soft);color:var(--c-primary-dark)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#123a54 0%,#1f5f8b 52%,#2a8c82 100%);
+  color:#fff;padding:4.2rem 0 3.6rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 82% 18%,rgba(224,138,46,.32),transparent 46%),
+    radial-gradient(circle at 12% 84%,rgba(255,255,255,.14),transparent 42%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.3;margin:0 0 .9rem;letter-spacing:.5px}
+.hero p{margin:0 0 1.6rem;color:#e3eef6;font-size:1.02rem;max-width:38rem}
+.hero-tag{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:.28rem .9rem;border-radius:999px;font-size:.85rem;margin-bottom:1rem;letter-spacing:.4px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.72rem 1.5rem;border-radius:10px;font-weight:700;font-size:.97rem;
+  border:1px solid transparent;cursor:pointer;transition:.22s;font-family:inherit;
+}
+.btn-primary{background:var(--c-accent);color:#2a1a05}
+.btn-primary:hover{background:#f0a04a;color:#2a1a05;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.24);color:#fff;transform:translateY(-2px)}
+.hero-stats{list-style:none;margin:2rem 0 0;padding:0;display:flex;gap:2rem;flex-wrap:wrap}
+.hero-stats li{font-size:.88rem;color:#cfe2ee}
+.hero-stats b{display:block;font-size:1.42rem;color:#fff;letter-spacing:.5px}
+.hero-visual{
+  border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.25);
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* section base */
+section{padding:3.4rem 0}
+.section-head{margin-bottom:1.8rem}
+.section-head .eyebrow{
+  color:var(--c-accent);font-weight:800;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;
+}
+.section-head h2{font-size:clamp(1.35rem,2.4vw,1.9rem);margin:.35rem 0 .5rem;color:var(--c-primary-dark)}
+.section-head p{color:var(--c-ink-soft);max-width:48rem;margin:0}
+
+/* cards grid */
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#b9d2e4}
+.card h3{margin:.2rem 0 .5rem;font-size:1.08rem;color:var(--c-primary-dark)}
+.card p{margin:0;color:var(--c-ink-soft);font-size:.94rem}
+.card .icon{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:var(--c-accent-soft);color:var(--c-accent);font-weight:800;font-size:1rem;margin-bottom:.7rem;
+}
+
+/* about */
+.about{background:linear-gradient(180deg,#fff,#f0f5f9)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.about-media{border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.about-media img{aspect-ratio:16/11;object-fit:cover;width:100%}
+.about-text h2{font-size:clamp(1.35rem,2.4vw,1.85rem);color:var(--c-primary-dark);margin:.3rem 0 .8rem}
+.about-text p{color:var(--c-ink-soft);margin:0 0 1rem}
+.kv{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.kv li{background:#fff;border:1px solid var(--c-line);border-radius:11px;padding:.75rem .9rem}
+.kv b{display:block;color:var(--c-primary);font-size:.92rem}
+.kv span{font-size:.85rem;color:var(--c-ink-soft)}
+
+/* filter tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.4rem}
+.tab{
+  border:1px solid var(--c-line);background:#fff;color:var(--c-ink-soft);
+  padding:.45rem 1.05rem;border-radius:999px;cursor:pointer;font-size:.9rem;font-weight:600;
+  font-family:inherit;transition:.2s;
+}
+.tab:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.tab[aria-selected="true"]{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.news-card{background:#fff;border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.25s}
+.news-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.news-card img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.news-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.news-meta{font-size:.78rem;color:var(--c-teal);font-weight:700;letter-spacing:.6px;margin-bottom:.4rem}
+.news-body h3{margin:0 0 .5rem;font-size:1.05rem;color:var(--c-primary-dark)}
+.news-body p{margin:0 0 1rem;font-size:.92rem;color:var(--c-ink-soft);flex:1}
+.card-actions{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--c-line);background:#fbfdff;color:var(--c-ink-soft);
+  border-radius:999px;padding:.32rem .8rem;font-size:.82rem;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:.3rem;transition:.2s;
+}
+.mini-btn:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.mini-btn.liked{background:#fdecec;border-color:#e6a2a2;color:#b53a3a}
+.mini-btn.saved{background:#eaf6f3;border-color:#8fcdc4;color:var(--c-teal)}
+.empty{grid-column:1/-1;text-align:center;color:var(--c-ink-soft);background:#fff;border:1px dashed var(--c-line);border-radius:var(--radius);padding:2rem}
+
+/* quotes / standard */
+.quote-band{background:linear-gradient(135deg,#164866,#1f5f8b);color:#fff;border-radius:18px;padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;align-items:center}
+.quote-band h3{margin:0 0 .7rem;font-size:1.25rem}
+.quote-band ul{margin:0;padding-left:1.15rem;color:#d7e7f2;font-size:.94rem}
+.quote-band li{margin-bottom:.4rem}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--c-line);border-radius:12px;margin-bottom:.85rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;font-size:1rem;font-weight:700;
+  color:var(--c-primary-dark);cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;gap:1rem;
+}
+.faq-q::after{content:"+";color:var(--c-accent);font-size:1.3rem;line-height:1}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{display:none;padding:0 1.15rem 1.05rem;color:var(--c-ink-soft);font-size:.94rem}
+.faq-item.open .faq-a{display:block}
+
+/* cta */
+.cta{background:var(--c-accent-soft);border-top:1px solid #f1dcc0;border-bottom:1px solid #f1dcc0;text-align:center}
+.cta h2{font-size:clamp(1.35rem,2.4vw,1.85rem);color:var(--c-primary-dark);margin:.3rem 0 .7rem}
+.cta p{color:var(--c-ink-soft);max-width:40rem;margin:0 auto 1.5rem}
+.cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.cta .btn-primary{background:var(--c-primary);color:#fff}
+.cta .btn-primary:hover{background:var(--c-primary-dark);color:#fff}
+.cta .btn-ghost{background:#fff;color:var(--c-primary-dark);border-color:#c9ddea}
+.cta .btn-ghost:hover{background:#eaf2f8;color:var(--c-primary-dark)}
+
+/* footer */
+footer{background:#122a3c;color:#c3d5e2;padding:2.6rem 0 1.4rem;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-bottom:1.6rem;border-bottom:1px solid rgba(255,255,255,.12)}
+footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem}
+footer p{margin:0 0 .6rem}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:.45rem}
+footer a{color:#c3d5e2}
+footer a:hover{color:var(--c-accent)}
+.foot-bottom{padding-top:1.1rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:#8fa8bb}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:var(--c-primary-dark);color:#fff;padding:.7rem 1.3rem;border-radius:10px;
+  font-size:.9rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--c-primary);color:#fff;border:0;cursor:pointer;font-size:1.1rem;
+  box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.3s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--c-accent);color:#2a1a05}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-visual{max-width:620px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  nav ul{
+    display:none;flex-direction:column;gap:.1rem;
+    position:absolute;left:0;right:0;top:100%;background:#fff;
+    border-bottom:1px solid var(--c-line);padding:.6rem 4vw 1rem;box-shadow:var(--shadow-lg);
+  }
+  nav ul.open{display:flex}
+  .nav-toggle{display:block}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .quote-band{grid-template-columns:1fr}
+  .hero{padding:2.8rem 0 2.6rem}
+  .hero-stats{gap:1.4rem}
+  .kv{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.4rem 0}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"中日高清砖码",
+  "url":"https://www.zhongri-gaoqing-zhuangma.example/",
+  "description":"中日高清砖码是专注中日高清砖码高清识别技术与行业标准服务的品牌官网，提供技术解析、案例资讯与标准指南。",
+  "slogan":"让每一次砖码识别都清晰可查",
+  "areaServed":["中国","日本"],
+  "knowsAbout":["中日高清砖码","砖码高清识别","中日砖码标准","高清砖码技术"],
+  "foundingDate":"2016-05-18",
+  "contactPoint":{
+    "@type":"ContactPoint",
+    "contactType":"客户服务",
+    "email":"service@zhongri-zhuangma.example",
+    "availableLanguage":["zh-CN","ja"]
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="nav-bar">
+      <a class="logo" href="#top" aria-label="中日高清砖码 首页">
+        <span class="logo-mark" aria-hidden="true">砖码</span>
+        <span>中日高清砖码</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+      <nav id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#top">首页</a></li>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#insight">资讯动态</a></li>
+          <li><a href="#standard">标准指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-tag">中日双标准 · 高清识别</span>
+        <h1 id="heroTitle">中日高清砖码：让每一块砖的身份都清晰可查</h1>
+        <p>中日高清砖码围绕高清成像、码点还原与中日双标准比对三条主线，构建从采集、校准到溯源查询的完整链路。无论是产线质检、仓储调拨，还是跨境交接验收，都能在清晰、稳定、可复核的砖码数据上完成判断。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#insight">查看砖码资讯</a>
+          <a class="btn btn-ghost" href="#standard">阅读标准指南</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>0.06mm</b>最小码点还原精度</li>
+          <li><b>99.4%</b>复杂光照下识别通过率</li>
+          <li><b>中日双标</b>并行比对机制</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=900&q=70" alt="中日高清砖码高清采集设备对砖体表面码点进行扫描识别" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="capability" aria-labelledby="capTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Core Capability</div>
+        <h2 id="capTitle">中日高清砖码的四项核心能力</h2>
+        <p>围绕清晰度、稳定性、可比性与可追溯性，团队把高清砖码从一张图变成一条可验证的数据链。以下能力均为中日高清砖码长期积累的工程化做法。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="icon" aria-hidden="true">01</div>
+          <h3>高清码点采集</h3>
+          <p>采用多角度补光与分区域对焦策略，压制砖体表面反光与纹理干扰，让微小码点在原始图像中保持边缘锐利，为后续解码提供干净底图。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">02</div>
+          <h3>双标准比对</h3>
+          <p>将中日高清砖码的尺寸基准、校验规则与容差范围并列映射，一次扫描即可输出两套判定结果，减少跨境交接中反复核对带来的时间损耗。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">03</div>
+          <h3>异常码定位</h3>
+          <p>对缺角、污损、错位等典型缺陷建立定位模型，输出缺陷类型与位置描述，帮助质检人员在长批次产线中快速锁定需要复检的砖体。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">04</div>
+          <h3>全链路溯源</h3>
+          <p>砖码一经识别即写入时间戳与工位信息，从窑炉出砖到装车交付形成连续记录，任一环节都可回查高清砖码原图与判定依据。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">05</div>
+          <h3>低照度适配</h3>
+          <p>针对夜间装卸与仓库暗区，提供自适应增益与降噪组合，使中日高清砖码在低照度环境下仍能维持稳定的码点对比度。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">06</div>
+          <h3>数据看板</h3>
+          <p>把识别率、缺陷分布与复检通过率汇总为可读看板，用一张图说明产线的砖码质量走势，为工艺调整提供直观依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="aboutTitle">
+    <div class="wrap about-grid">
+      <div class="about-media">
+        <img src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=70" alt="中日高清砖码技术团队在车间现场核验砖码打印质量" loading="lazy">
+      </div>
+      <div class="about-text">
+        <div class="eyebrow" style="color:var(--c-accent);font-weight:800;font-size:.82rem;letter-spacing:2px;">About Brand</div>
+        <h2 id="aboutTitle">我们如何理解中日高清砖码</h2>
+        <p>中日高清砖码不是一个孤立的识别工具，而是一套连接成像、规则与人的工作方法。团队自2016年起持续投入砖码高清成像研究，先后参与多个中日联合检测项目的现场验证，在高温、粉尘、反光等复杂工况中打磨出一套可复用的实施流程。</p>
+        <p>我们坚持三项基本原则：一是图像可回放，任何判定都能追溯到原始砖码图片；二是标准可解释，中日两套规则的差异必须被明确标注；三是结果可复核，人工抽检与系统自检互为补充。这些原则共同构成中日高清砖码的服务底色。</p>
+        <ul class="kv">
+          <li><b>服务半径</b><span>覆盖华东、华南主要产区及日本关东、关西合作仓</span></li>
+          <li><b>实施周期</b><span>标准站点通常 4 至 6 周完成部署与培训</span></li>
+          <li><b>培训体系</b><span>提供操作、维护与判定三层课程</span></li>
+          <li><b>技术支持</b><span>工作日 8 小时内响应，紧急工单当日跟进</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="insight" aria-labelledby="insightTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Insight</div>
+        <h2 id="insightTitle">中日高清砖码资讯与案例</h2>
+        <p>以下内容按主题分类整理，涵盖技术解析、现场案例与行业观察。可使用标签筛选，找到与当前关注点相关的砖码资讯。</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="砖码资讯标签筛选">
+        <button class="tab" role="tab" aria-selected="true" data-filter="all">全部</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="tech">技术解析</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="case">现场案例</button>
+        <button class="tab" role="tab" aria-selected="false" data-filter="trend">行业观察</button>
+      </div>
+
+      <div class="grid grid-3" id="newsGrid" aria-live="polite">
+        <article class="news-card" data-cat="tech">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=70" alt="高清砖码成像模组的镜头与光源结构特写" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">技术解析 · 2026-11-18</div>
+            <h3>为什么高清砖码需要“分区域对焦”</h3>
+            <p>砖体表面存在微起伏，单一焦平面往往导致边缘码点发虚。分区域对焦把画面切成若干子块分别求焦，再合成清晰度更高的一整帧，显著提升微小码点的可解码率。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="128">点赞 128</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="为什么高清砖码需要分区域对焦">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="case">
+          <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=700&q=70" alt="砖码质检工位在产线上对成品砖进行逐块扫描" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">现场案例 · 2026-10-29</div>
+            <h3>华东某产区：一条产线的砖码复检率下降记</h3>
+            <p>该产线原有复检率长期徘徊在两成左右。引入中日高清砖码双标准比对后，规则差异被提前标注，人工复核目标更明确，三个月内复检率回落至一成以下。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="96">点赞 96</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="华东某产区砖码复检率下降案例">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="trend">
+          <img src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=700&q=70" alt="跨境仓与港口场景下砖码数据交接的作业画面" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">行业观察 · 2026-12-05</div>
+            <h3>跨境交接提速，砖码数据必须先行</h3>
+            <p>随着中日贸易通道愈发细分，交接环节对砖码数据一致性的要求正在提高。提前完成高清砖码核验，可把争议留在发货前解决，避免货物到港后产生额外滞留成本。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="74">点赞 74</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="跨境交接提速与砖码数据先行">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="tech">
+          <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=700&q=70" alt="技术人员调整高清砖码识别设备的参数界面" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">技术解析 · 2026-09-22</div>
+            <h3>反光抑制的三条工程经验</h3>
+            <p>光斑是砖码识别最常见的干扰来源。通过偏振片角度微调、光源入射角降低与曝光时间分层设置，可在不牺牲码点锐度的前提下把高光面积压到可控范围。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="63">点赞 63</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="砖码反光抑制的三条工程经验">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="case">
+          <img src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=700&q=70" alt="仓库暗区环境下使用高清砖码设备进行扫码点检" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">现场案例 · 2026-08-14</div>
+            <h3>暗区仓库的砖码点检改造</h3>
+            <p>针对无自然光的成品库区，项目组引入低照度适配方案，并将点检记录与出入库单据绑定。改造后夜间点检效率提升明显，错漏记录大幅减少。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="51">点赞 51</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="暗区仓库的砖码点检改造">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="trend">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=70" alt="中日砖码标准对比资料与检测记录文件的整理场景" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">行业观察 · 2026-07-30</div>
+            <h3>标准趋同背景下，砖码差异如何管理</h3>
+            <p>中日两套砖码规则正在逐步靠拢，但细节差异依然存在。更务实的做法是建立差异台账，把每一条不一致写清楚、标影响、定处理方式，让制度层面保持透明。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="88">点赞 88</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="标准趋同背景下砖码差异如何管理">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="tech">
+          <img src="https://images.unsplash.com/photo-1581093450021-4a7360e9a6b5?auto=format&fit=crop&w=700&q=70" alt="砖码数据看板界面展示识别率与缺陷分布" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">技术解析 · 2026-06-11</div>
+            <h3>把砖码数据做成一张能看懂的图</h3>
+            <p>数据看板的价值不在于指标多少，而在于能否在一眼之内指出问题批次。我们建议把识别率、缺陷类型与复检通过率放在同一时间轴上，让异常自然浮现。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="45">点赞 45</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="把砖码数据做成一张能看懂的图">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-cat="case">
+          <img src="https://images.unsplash.com/photo-1581092919480-3f4a2bc7f6a5?auto=format&fit=crop&w=700&q=70" alt="培训现场讲师演示高清砖码判定流程" loading="lazy">
+          <div class="news-body">
+            <div class="news-meta">现场案例 · 2026-05-26</div>
+            <h3>三级培训如何缩短上手周期</h3>
+            <p>把操作、维护与判定拆成三层课程后，新员工不必一次消化全部知识。分批考试与现场带教结合，使多数站点在一个月内完成从陌生到独立值守的过渡。</p>
+            <div class="card-actions">
+              <button class="mini-btn like-btn" type="button" data-count="39">点赞 39</button>
+              <button class="mini-btn save-btn" type="button">收藏</button>
+              <button class="mini-btn copy-btn" type="button" data-title="三级培训如何缩短上手周期">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="standard" aria-labelledby="stdTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Standard Guide</div>
+        <h2 id="stdTitle">中日高清砖码标准指南</h2>
+        <p>标准是把经验变成共识的载体。以下要点梳理了中日高清砖码在实施中最常被问到的判定口径，便于现场人员快速对照。</p>
+      </div>
+      <div class="quote-band">
+        <div>
+          <h3>判定口径一览</h3>
+          <ul>
+            <li>码点边缘连续、无大面积缺失，视为可解码状态。</li>
+            <li>双标准结果不一致时，以差异台账标注项为准并转人工复核。</li>
+            <li>原始高清图像至少保存一个完整交接周期，便于事后追溯。</li>
+            <li>设备每班次需完成一次校准，记录写入溯源日志。</li>
+            <li>缺陷描述需包含类型、位置与影响范围三项要素。</li>
+          </ul>
+        </div>
+        <div class="grid" style="gap:1rem;">
+          <article class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#eaf3f9;">
+            <h3 style="color:#fff;">校准频率建议</h3>
+            <p style="color:#d7e7f2;">高粉尘工位建议每四小时补做一次快速校准，夜班交接前追加一次，以抵消镜头附着物带来的清晰度漂移。</p>
+          </article>
+          <article class="card" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#eaf3f9;">
+            <h3 style="color:#fff;">记录留存要点</h3>
+            <p style="color:#d7e7f2;">每张记录需同时包含图像、时间戳、工位编号与判定人，缺项记录应视为无效，需在当日补录完成。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">FAQ</div>
+        <h2 id="faqTitle">中日高清砖码常见问题</h2>
+        <p>点击问题展开查看解答，内容来自一线实施与运维中的高频疑问。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item open">
+          <button class="faq-q" type="button" aria-expanded="true">中日高清砖码对拍摄环境有什么基本要求？</button>
+          <div class="faq-a">理想状态是均匀漫射光，避免直射强光形成高光斑。若现场只能使用定向光，建议调整入射角并配合偏振片，让码点与背景之间保持稳定对比。环境粉尘较大时需加大镜头清洁频次。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">砖码出现部分缺失还能判定吗？</button>
+          <div class="faq-a">取决于缺失面积与位置。边缘小范围缺失且校验信息完整时，可由系统给出可解码结论并标注置信度；若关键位缺失，则应标记为待复检，由人工依据高清原图确认。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">双标准比对会不会增加现场工作量？</button>
+          <div class="faq-a">一次扫描同时输出两套结果，岗位操作步骤并未增加。真正减少的是返工核对：差异被提前标注出来，人工只需要处理被标记的记录，整体反而更省时。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">系统部署通常需要多久？</button>
+          <div class="faq-a">标准站点一般四到六周，包含现场勘查、设备调试、数据校验与分层培训四个阶段。多产线并行部署时，可按产线分批上线，避免影响正常生产节奏。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">原始图像需要保存多久？</button>
+          <div class="faq-a">建议至少覆盖一个完整交接周期，具体时长可按贸易约定调整。存储方案支持本地与远端双备份，并按产线、日期自动归档，便于按条件快速检索。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <h2 id="ctaTitle">开始你的中日高清砖码方案</h2>
+      <p>告诉我们你的产线规模、交接频次与现有设备情况，我们会在一个工作日内给出初步建议与实施路径。也欢迎索取中日高清砖码标准要点手册。</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="#insight">先看案例资讯</a>
+        <a class="btn btn-ghost" href="#faq">查看常见问题</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>中日高清砖码</h4>
+        <p>专注高清成像、码点还原与中日双标准比对，让每一次砖码识别都清晰、稳定、可复核。</p>
+        <p>服务时间：工作日 09:00 - 18:00</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#capability">核心能力</a></li>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#insight">资讯动态</a></li>
+          <li><a href="#standard">标准指南</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <p>邮箱：service@zhongri-zhuangma.example</p>
+        <p>地址：华东产区分支 · 关东合作仓</p>
+        <p>本页内容围绕中日高清砖码与砖码高清识别技术展开。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 中日高清砖码 版权所有</span>
+      <span>页面内容与中日高清砖码行业规范保持一致</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 标签筛选
+  var tabs = document.querySelectorAll('.tab');
+  var cards = document.querySelectorAll('#newsGrid .news-card');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-selected','false'); });
+      tab.setAttribute('aria-selected','true');
+      var filter = tab.getAttribute('data-filter');
+      cards.forEach(function(card){
+        var show = (filter === 'all') || (card.getAttribute('data-cat') === filter);
+        card.style.display = show ? '' : 'none';
+      });
+      showToast(filter === 'all' ? '已显示全部砖码资讯' : '已筛选：' + tab.textContent);
+    });
+  });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      btn.textContent = (liked ? '已赞 ' : '点赞 ') + (liked ? base + 1 : base);
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  // 复制链接
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var title = btn.getAttribute('data-title') || '中日高清砖码';
+      var url = location.origin + location.pathname + '#insight';
+      var done = function(){ showToast('链接已复制：' + title); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url + ' ' + title).then(done).catch(function(){ showToast('链接已准备：' + url); });
+      } else {
+        showToast('链接已准备：' + url);
+      }
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
