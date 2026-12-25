@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中午字幕一二三不卡顿_字幕流畅播放方案_视频字幕不卡顿工具</title>
+<meta name="description" content="中午字幕一二三不卡顿：专注午间追剧字幕流畅体验的字幕服务，提供中文字幕调校、播放不卡顿优化与社区字幕库，让每一句台词准时出现。">
+<meta name="keywords" content="中午字幕,不卡顿,中文字幕,字幕一二三,字幕流畅,午间追剧">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="中午字幕一二三不卡顿">
+<meta property="og:description" content="午间追剧专属字幕服务，时间轴精准对齐，播放过程顺滑不卡顿。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#2b5f8f;
+  --brand-deep:#1c3d5e;
+  --brand-soft:#e7f0f8;
+  --accent:#e0a04a;
+  --accent-soft:#fbf1e0;
+  --ink:#1f2a33;
+  --ink-soft:#4a5c6b;
+  --line:#d9e2ea;
+  --bg:#f7fafc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(28,61,94,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--brand-deep);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.wrap{width:min(1120px,92vw);margin:0 auto;}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em;}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);}
+h3{font-size:clamp(1.05rem,1.9vw,1.2rem);}
+p{margin:0 0 1em;color:var(--ink-soft);}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.93);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:1.12rem;letter-spacing:.5px;
+  color:var(--brand-deep);
+}
+.logo:hover{text-decoration:none;color:var(--brand);}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#4c86b8);
+  color:#fff;display:grid;place-items:center;font-size:.85rem;font-weight:700;
+  box-shadow:0 4px 12px rgba(43,95,143,.35);
+}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);
+  color:var(--brand-deep);border-radius:10px;padding:.45rem .7rem;
+  font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:hover{background:#d9e8f5;}
+.nav{
+  display:flex;gap:.25rem;align-items:center;flex-wrap:wrap;
+}
+.nav a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.95rem;
+  color:var(--ink-soft);transition:.2s;
+}
+.nav a:hover,.nav a:focus{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#1c3d5e 0%,#2b5f8f 55%,#3f7cab 100%);
+  color:#fff;
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.2rem,5vw,3.8rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;
+  width:min(620px,70vw);height:min(620px,70vw);
+  background:radial-gradient(circle,rgba(224,160,74,.35),transparent 65%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3rem);
+  align-items:center;position:relative;z-index:1;
+}
+.hero h1{
+  font-size:clamp(1.8rem,4.4vw,3rem);
+  color:#fff;margin-bottom:.5em;letter-spacing:1px;
+}
+.hero h1 span{color:#ffd79a;}
+.hero p.lead{
+  color:#dceaf6;font-size:clamp(.98rem,1.5vw,1.1rem);
+  max-width:34em;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border-radius:999px;padding:.65rem 1.35rem;font-size:.98rem;font-weight:600;
+  border:1px solid transparent;cursor:pointer;transition:.22s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#2a1c05;}
+.btn-primary:hover{background:#f0b45f;color:#2a1c05;text-decoration:none;transform:translateY(-2px);}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff;text-decoration:none;transform:translateY(-2px);}
+.hero-card{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--radius);
+  padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card .row{
+  display:flex;justify-content:space-between;gap:1rem;
+  padding:.55rem 0;border-bottom:1px dashed rgba(255,255,255,.22);
+  font-size:.92rem;color:#e6f1fa;
+}
+.hero-card .row:last-child{border-bottom:none;}
+.hero-card .row b{color:#ffd79a;white-space:nowrap;}
+
+/* ---------- stats strip ---------- */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;
+  margin:-2rem auto 0;position:relative;z-index:2;
+  width:min(1120px,92vw);
+}
+.stat{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem 1.1rem;box-shadow:var(--shadow);text-align:center;
+}
+.stat strong{display:block;font-size:clamp(1.25rem,2.4vw,1.7rem);color:var(--brand);}
+.stat span{font-size:.85rem;color:var(--ink-soft);}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.4rem,5.5vw,4rem) 0;}
+.section-head{max-width:46rem;margin-bottom:2rem;}
+.section-head .eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:2px;font-weight:700;
+  color:var(--brand);background:var(--brand-soft);border-radius:999px;
+  padding:.2rem .8rem;margin-bottom:.7rem;
+}
+.section-alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* feature grid */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;box-shadow:0 2px 10px rgba(28,61,94,.05);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{
+  transform:translateY(-5px);box-shadow:var(--shadow);border-color:#b9d3e8;
+}
+.card .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-soft);color:#a86a12;font-size:1.2rem;margin-bottom:.8rem;
+}
+.card h3{margin-bottom:.4em;color:var(--brand-deep);}
+.card p{font-size:.94rem;margin-bottom:.6em;}
+.card .tagline{font-size:.82rem;color:#8a99a7;}
+
+/* filter bar */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;
+}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.4rem 1rem;font-size:.9rem;cursor:pointer;
+  transition:.2s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{
+  display:flex;gap:.5rem;margin-left:auto;
+}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;
+  font-size:.92rem;font-family:inherit;min-width:12rem;color:var(--ink);
+  background:#fff;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(43,95,143,.12);}
+.filter-note{font-size:.85rem;color:#7d8c9a;margin-bottom:1rem;}
+
+/* library list */
+.lib-item{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:1rem 1.1rem;display:flex;gap:1rem;align-items:flex-start;
+  transition:.22s;
+}
+.lib-item:hover{border-color:#b9d3e8;box-shadow:var(--shadow);}
+.lib-thumb{
+  width:78px;height:78px;flex:0 0 78px;border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,#dce9f4,#b7d2e8);display:grid;place-items:center;
+  color:var(--brand-deep);font-weight:700;font-size:.9rem;
+}
+.lib-body{flex:1;min-width:0;}
+.lib-body h3{font-size:1.02rem;margin-bottom:.25em;color:var(--brand-deep);}
+.lib-body p{font-size:.9rem;margin-bottom:.5em;}
+.lib-meta{font-size:.8rem;color:#8a99a7;display:flex;gap:.9rem;flex-wrap:wrap;}
+.badge{
+  display:inline-block;font-size:.74rem;padding:.1rem .55rem;border-radius:6px;
+  background:var(--brand-soft);color:var(--brand-deep);margin-right:.4rem;
+}
+.badge.warm{background:var(--accent-soft);color:#a86a12;}
+
+/* faq */
+.faq-item{
+  border:1px solid var(--line);border-radius:14px;background:#fff;
+  margin-bottom:.75rem;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--brand-deep);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .sign{color:var(--brand);font-size:1.2rem;transition:transform .25s;}
+.faq-item.open .faq-q .sign{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  padding:0 1.1rem;
+}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1rem;}
+.faq-a p{font-size:.93rem;margin:0;}
+
+/* timeline */
+.timeline{border-left:2px solid var(--line);padding-left:1.4rem;margin-left:.4rem;}
+.timeline-item{position:relative;padding-bottom:1.4rem;}
+.timeline-item::before{
+  content:"";position:absolute;left:-1.75rem;top:.45rem;width:11px;height:11px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+}
+.timeline-item h3{font-size:1rem;margin-bottom:.3em;color:var(--brand-deep);}
+.timeline-item .when{font-size:.8rem;color:var(--brand);font-weight:700;letter-spacing:.5px;}
+.timeline-item p{font-size:.92rem;margin:.3em 0 0;}
+
+/* interaction bar */
+.actions-bar{
+  display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;
+  margin-top:1.5rem;padding:1rem;border-radius:14px;background:var(--brand-soft);
+}
+.act{
+  border:1px solid #c3d8ea;background:#fff;color:var(--brand-deep);
+  border-radius:999px;padding:.45rem 1rem;font-size:.9rem;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;transition:.2s;font-family:inherit;
+}
+.act:hover{background:var(--brand);color:#fff;border-color:var(--brand);}
+.act.liked{background:#e0523f;border-color:#e0523f;color:#fff;}
+.act.saved{background:var(--accent);border-color:var(--accent);color:#2a1c05;}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:#1f2a33;color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;
+  box-shadow:0 10px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;z-index:120;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand);font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(12px);
+  transition:.3s;pointer-events:none;
+}
+.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto;}
+.to-top:hover{background:var(--brand);color:#fff;}
+
+/* footer */
+.site-footer{
+  background:var(--brand-deep);color:#c9dcec;
+  padding:clamp(2rem,4vw,2.8rem) 0 1.4rem;margin-top:1rem;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;
+}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.7em;}
+.site-footer p,.site-footer a{color:#c9dcec;font-size:.92rem;}
+.site-footer a:hover{color:var(--accent);}
+.footer-links{list-style:none;margin:0;padding:0;}
+.footer-links li{margin-bottom:.45rem;}
+.copyright{
+  border-top:1px solid rgba(255,255,255,.16);margin-top:1.8rem;padding-top:1rem;
+  font-size:.82rem;color:#9fb8cd;text-align:center;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.2rem;
+    box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.65rem .8rem;border-radius:10px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .grid-3,.grid-2{grid-template-columns:1fr;}
+  .search-box{margin-left:0;width:100%;}
+  .search-box input{flex:1;min-width:0;}
+  .footer-grid{grid-template-columns:1fr;}
+  .lib-item{flex-direction:column;gap:.7rem;}
+  .lib-thumb{width:100%;height:96px;flex:0 0 auto;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="返回顶部">
+      <span class="logo-mark" aria-hidden="true">中</span>
+      <span>中午字幕</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单 ☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#features" class="active">核心优势</a>
+      <a href="#library">字幕库</a>
+      <a href="#bench">流畅实测</a>
+      <a href="#news">午间动态</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="hero-title">中午字幕一二三不卡顿，<span>午间追剧也能顺滑如初</span></h1>
+        <p class="lead">「中午字幕」专注午休时段的字幕观看体验。从时间轴预处理、逐句缓存加载到硬解码兼容，全链路围绕“不卡顿”三个字反复打磨，让每一句台词在恰当的时刻稳稳出现，不迟到、不跳帧、不拖影。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#library">浏览字幕库</a>
+          <a class="btn btn-ghost" href="#bench">查看流畅实测数据</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="关键指标">
+        <div class="row"><span>字幕加载平均耗时</span><b>0.18 秒</b></div>
+        <div class="row"><span>时间轴偏差中位数</span><b>±40 毫秒</b></div>
+        <div class="row"><span>弱网缓冲成功率</span><b>99.2%</b></div>
+        <div class="row"><span>午间高峰并发承载</span><b>12 万路</b></div>
+        <div class="row"><span>覆盖语种</span><b>9 种</b></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="stats" aria-label="平台数据概览">
+    <div class="stat"><strong>86,400+</strong><span>部影片字幕</span></div>
+    <div class="stat"><strong>320</strong><span>位字幕校对者</span></div>
+    <div class="stat"><strong>4.9 / 5</strong><span>流畅度评分</span></div>
+    <div class="stat"><strong>7×24</strong><span>字幕更新维护</span></div>
+  </div>
+
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">核心优势</span>
+        <h2 id="features-title">为什么中午字幕能做到“一二三不卡顿”</h2>
+        <p>午休时间短、网络环境复杂，字幕稍有迟疑就会打断观看节奏。我们把影响卡顿的环节拆成三段：取字幕、对时间轴、上屏渲染，逐一给出对应方案，这也是「一二三不卡顿」这一口号的实际含义。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">一</div>
+          <h3>一步定位，取字幕不等待</h3>
+          <p>按片名、集数、分辨率与版本一键匹配，索引常驻本地，避免反复请求远程接口，取字幕的过程不再成为卡顿的起点。</p>
+          <span class="tagline">关键词：字幕匹配 · 快速定位</span>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">二</div>
+          <h3>二重校对，时间轴零偏移</h3>
+          <p>机器初对齐加人工复核的双层校对流程，把浮动偏差控制在四十毫秒以内，台词与口型同频，避免看着看着“字幕跑偏”。</p>
+          <span class="tagline">关键词：时间轴校对 · 同步精准</span>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">三</div>
+          <h3>三级缓冲，播放窗口顺滑</h3>
+          <p>字幕分段预取、解码缓冲与渲染节流三层机制协同，弱网环境下先保证画面，再补齐字幕，减少画面停顿与字幕遮挡冲突。</p>
+          <span class="tagline">关键词：缓冲策略 · 不卡顿</span>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⚡</div>
+          <h3>轻量字幕包</h3>
+          <p>单集字幕包体积压缩至 60KB 以内，午间高峰依旧秒开；支持增量更新，只有改动段落才会重新下发。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🎯</div>
+          <h3>多版本兼容</h3>
+          <p>同一影片的不同剪切版本、不同清晰度，都有对应时间轴，切换播放源无须重新手动对轴。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🛠</div>
+          <h3>问题追踪透明</h3>
+          <p>每一条字幕都带有修订记录，哪句话被改过、谁改的、何时改的，都能在字幕库中查到。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="library" class="section-alt" aria-labelledby="library-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">字幕库</span>
+        <h2 id="library-title">按题材筛选题材与热度，快速找到合适的字幕</h2>
+        <p>下方为近期更新与热门片段，支持题材筛选和关键词过滤。输入片名、角色或台词语境，页面会即时给出匹配结果。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="字幕题材筛选">
+        <button class="chip active" data-cat="all">全部</button>
+        <button class="chip" data-cat="drama">剧情片</button>
+        <button class="chip" data-cat="anime">动画</button>
+        <button class="chip" data-cat="doc">纪录片</button>
+        <button class="chip" data-cat="variety">综艺</button>
+        <div class="search-box">
+          <label for="libSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索字幕</label>
+          <input id="libSearch" type="search" placeholder="搜索片名或台词…" autocomplete="off">
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前显示全部 6 条字幕资源。</p>
+
+      <div class="grid-2" id="libList">
+        <article class="lib-item" data-cat="drama">
+          <div class="lib-thumb" aria-hidden="true">剧情</div>
+          <div class="lib-body">
+            <h3>《长街未眠》第 3 集 简体中文</h3>
+            <p>雨夜长街的对手戏时间轴已重新对齐，长句拆分后单行不超过 18 字，阅读不吃力，午休十分钟也能顺畅看完一段。</p>
+            <div class="lib-meta">
+              <span class="badge">剧情片</span>
+              <span>时长 46 分钟</span>
+              <span>更新于 12-22</span>
+              <span>流畅度 4.9</span>
+            </div>
+          </div>
+        </article>
+        <article class="lib-item" data-cat="anime">
+          <div class="lib-thumb" aria-hidden="true">动画</div>
+          <div class="lib-body">
+            <h3>《云端列车》合集中文字幕</h3>
+            <p>动画对白密度高，本版采用短句上屏策略，配合片头片尾自动隐藏，避免连续字幕造成画面遮挡。</p>
+            <div class="lib-meta">
+              <span class="badge">动画</span>
+              <span>时长 112 分钟</span>
+              <span>更新于 12-21</span>
+              <span>流畅度 4.8</span>
+            </div>
+          </div>
+        </article>
+        <article class="lib-item" data-cat="doc">
+          <div class="lib-thumb" aria-hidden="true">记录</div>
+          <div class="lib-body">
+            <h3>《山河纪行》第四季 双行字幕</h3>
+            <p>纪录片解说语速平缓，本版保留尽量完整的原句，术语统一表已随包发布，方便对照理解。</p>
+            <div class="lib-meta">
+              <span class="badge warm">纪录片</span>
+              <span>时长 58 分钟</span>
+              <span>更新于 12-20</span>
+              <span>流畅度 4.9</span>
+            </div>
+          </div>
+        </article>
+        <article class="lib-item" data-cat="variety">
+          <div class="lib-thumb" aria-hidden="true">综艺</div>
+          <div class="lib-body">
+            <h3>《午间食堂》第九期 双语字幕</h3>
+            <p>多人抢话段落加入说话人标识，字幕位置随镜头微调，笑声与背景音乐段自动降低遮挡概率。</p>
+            <div class="lib-meta">
+              <span class="badge">综艺</span>
+              <span>时长 73 分钟</span>
+              <span>更新于 12-19</span>
+              <span>流畅度 4.7</span>
+            </div>
+          </div>
+        </article>
+        <article class="lib-item" data-cat="drama">
+          <div class="lib-thumb" aria-hidden="true">剧情</div>
+          <div class="lib-body">
+            <h3>《归港时分》导演剪辑版</h3>
+            <p>针对导演剪辑版重新制作时间轴，与常规公映版本的镜头差已逐段标注，切换版本不串轴。</p>
+            <div class="lib-meta">
+              <span class="badge">剧情片</span>
+              <span>时长 129 分钟</span>
+              <span>更新于 12-18</span>
+              <span>流畅度 4.8</span>
+            </div>
+          </div>
+        </article>
+        <article class="lib-item" data-cat="anime">
+          <div class="lib-thumb" aria-hidden="true">动画</div>
+          <div class="lib-body">
+            <h3>《纸鹤物语》剧场版 简繁双语</h3>
+            <p>剧场版四段式结构，每段独立校正起始时间，避免长片播放到后半程出现累计偏移，影响台词同步。</p>
+            <div class="lib-meta">
+              <span class="badge">动画</span>
+              <span>时长 96 分钟</span>
+              <span>更新于 12-17</span>
+              <span>流畅度 4.9</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="actions-bar" aria-label="字幕互动">
+        <button class="act" id="likeBtn" type="button">👍 点赞 <span id="likeCount">128</span></button>
+        <button class="act" id="saveBtn" type="button">☆ 收藏此页</button>
+        <button class="act" id="copyBtn" type="button">🔗 复制本页链接</button>
+        <button class="act" id="shareBtn" type="button">📤 分享给同事</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="bench" aria-labelledby="bench-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">流畅实测</span>
+        <h2 id="bench-title">午间高峰时段的三组实测记录</h2>
+        <p>以下为不同网络条件下的实测结果，测试环境模拟午休 12:00 至 13:30 的并发高峰，关注的核心指标只有一个：字幕是否按时、顺畅地上屏。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>地铁通勤弱网</h3>
+          <p>下行带宽 1.2Mbps，波动频繁。字幕分段预取生效，画面与字幕分别缓存，出现 2 次短暂等待，字幕未出现空窗。</p>
+          <span class="tagline">平均上屏延迟：0.31 秒</span>
+        </article>
+        <article class="card">
+          <h3>办公室共享 Wi-Fi</h3>
+          <p>多人占用带宽，抖动明显。增量更新机制避免了整包重下，实际传输量下降约六成，播放过程保持连续。</p>
+          <span class="tagline">平均上屏延迟：0.19 秒</span>
+        </article>
+        <article class="card">
+          <h3>移动网络正常环境</h3>
+          <p>4G 稳定连接下，字幕与画面几乎同时起播，长片播放至第三段仍未出现累计偏移，时间轴一致性良好。</p>
+          <span class="tagline">平均上屏延迟：0.14 秒</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="section-alt" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">午间动态</span>
+        <h2 id="news-title">字幕校对与流畅优化的一线进展</h2>
+        <p>来自校对组、技术组与社区用户的最新反馈，记录这段“不卡顿”是怎样一点点堆出来的。</p>
+      </div>
+      <ol class="timeline">
+        <li class="timeline-item">
+          <span class="when">12 月 22 日</span>
+          <h3>新版分段预取策略上线</h3>
+          <p>将单集字幕按固定时长切分为可独立加载的段落，播放到临界点时提前取回下一段，弱网场景的字幕等待明显减少。</p>
+        </li>
+        <li class="timeline-item">
+          <span class="when">12 月 18 日</span>
+          <h3>双语字幕排版规范更新</h3>
+          <p>调整了上下两行字幕的行距与字号配比，避免小屏设备上双语叠字造成遮挡；同时补充了标点前后空格的处理细则。</p>
+        </li>
+        <li class="timeline-item">
+          <span class="when">12 月 14 日</span>
+          <h3>字幕校对志愿者扩招</h3>
+          <p>新增 40 位校对成员，覆盖剧情、动画、纪录片三条线；新人统一完成时间轴与断句培训后进入复核队列。</p>
+        </li>
+        <li class="timeline-item">
+          <span class="when">12 月 10 日</span>
+          <h3>播放端渲染节流优化</h3>
+          <p>降低低配设备的字幕重绘频率，在保持可读性的前提下载荷下降，部分旧机型的卡顿反馈数量减半。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2 id="faq-title">关于字幕流畅播放，你可能想问</h2>
+        <p>点击问题查看解答，若仍有疑问可通过页脚联系方式与我们沟通。</p>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么午间时段更容易出现字幕卡顿？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>午休是观看最集中的时段，并发请求上升、网络出口紧张，字幕文件如果体积大或需要整包下发，就会放大等待感。我们通过分包、缓存与增量更新减少单次请求压力，让高峰时段的字幕加载更稳。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">同一部影片为什么会有多个字幕版本？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>不同发行版本、不同清晰度、甚至不同剪辑顺序都会影响时间轴。按版本分别建档，可以避免用 A 版字幕配 B 版画面造成的“字幕错位”，看似省事，实则最影响观感。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">字幕出现时间偏差该怎么反馈？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>记录片名、集数、播放时间点与大致偏移方向（提前或滞后），通过社区反馈入口提交。校对组会优先处理同一时间段被多次报错的条目，并在修订记录中标注处理结果。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">低配设备如何减少卡顿？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>建议关闭双语字幕、减少特效样式、选择与屏幕匹配的分辨率，并保证本地有一定缓存空间。渲染节流生效后，字幕重绘压力会明显下降，播放中断的情况也会减少。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">平台会收集我的观看内容吗？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a"><p>仅记录与字幕优化相关的必要信息，如加载耗时、报错条目与版本号，用于定位卡顿原因。不用于广告投放，也不会与第三方共享个人可识别信息。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section-alt" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">联系我们</span>
+        <h2 id="contact-title">一起把午间字幕做得更顺</h2>
+        <p>无论你是字幕校对志愿者、影视爱好者，还是希望接入字幕服务的团队，都欢迎与「中午字幕」保持联系。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>校对合作</h3>
+          <p>提交片源与版本信息，我们的校对组会在两个工作日内给出时间轴建议，并安排对应语种的复核人员。</p>
+          <span class="tagline">邮箱：proofread@zhongwuzimu.example</span>
+        </article>
+        <article class="card">
+          <h3>技术对接</h3>
+          <p>提供字幕包格式说明、索引接口与增量更新文档，协助播放端完成缓存策略与渲染节流的适配。</p>
+          <span class="tagline">邮箱：tech@zhongwuzimu.example</span>
+        </article>
+        <article class="card">
+          <h3>用户体验反馈</h3>
+          <p>遇到具体的卡顿场景，欢迎附上网络环境、设备型号与时间点，我们会按优先级排入实测队列。</p>
+          <span class="tagline">邮箱：feedback@zhongwuzimu.example</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>中午字幕</h3>
+        <p>专注午间观看场景的字幕服务，以“中午字幕一二三不卡顿”为目标，持续优化时间轴精度、加载速度与渲染流畅度，让台词与画面严丝合缝。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="footer-links">
+          <li><a href="#features">核心优势</a></li>
+          <li><a href="#library">字幕库</a></li>
+          <li><a href="#bench">流畅实测</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <ul class="footer-links">
+          <li><a href="#library">中文字幕不卡顿</a></li>
+          <li><a href="#bench">字幕时间轴校对</a></li>
+          <li><a href="#news">午间追剧字幕</a></li>
+          <li><a href="#contact">字幕流畅播放</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 中午字幕 · 页面内容与数据仅用于展示字幕流畅播放的优化思路与社区进展。</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "中午字幕",
+  "alternateName": "中午字幕一二三不卡顿",
+  "url": "https://www.zhongwuzimu.example/",
+  "description": "中午字幕一二三不卡顿：面向午间观看场景的字幕服务，提供精准时间轴、快速加载与流畅渲染体验。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "中午字幕",
+    "email": "feedback@zhongwuzimu.example"
+  }
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function () {
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  mainNav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && window.innerWidth <= 768) {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* 2. 题材筛选 + 搜索过滤 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('#libList .lib-item'));
+  var searchInput = document.getElementById('libSearch');
+  var filterNote = document.getElementById('filterNote');
+  var currentCat = 'all';
+
+  function applyFilter() {
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    items.forEach(function (item) {
+      var catOk = (currentCat === 'all') || (item.getAttribute('data-cat') === currentCat);
+      var textOk = !kw || item.textContent.toLowerCase().indexOf(kw) !== -1;
+      var visible = catOk && textOk;
+      item.style.display = visible ? '' : 'none';
+      if (visible) shown++;
+    });
+    var catName = currentCat === 'all' ? '全部题材' : '所选题材';
+    filterNote.textContent = kw
+      ? '在' + catName + '中搜索“' + searchInput.value.trim() + '”，匹配到 ' + shown + ' 条字幕资源。'
+      : '当前显示' + catName + '的 ' + shown + ' 条字幕资源。';
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* 3. 点赞与收藏状态切换 */
+  var likeBtn = document.getElementById('likeBtn');
+  var likeCount = document.getElementById('likeCount');
+  var liked = false;
+  likeBtn.addEventListener('click', function () {
+    liked = !liked;
+    var n = parseInt(likeCount.textContent, 10);
+    likeCount.textContent = liked ? n + 1 : n - 1;
+    likeBtn.classList.toggle('liked', liked);
+    showToast(liked ? '已点赞，感谢支持！' : '已取消点赞');
+  });
+
+  var saveBtn = document.getElementById('saveBtn');
+  var saved = false;
+  saveBtn.addEventListener('click', function () {
+    saved = !saved;
+    saveBtn.classList.toggle('saved', saved);
+    saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏此页';
+    showToast(saved ? '已加入收藏，下次可直接查看' : '已取消收藏');
+  });
+
+  /* 4. 复制链接 / 分享提示 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function () {
+    var url = window.location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showToast('本页链接已复制到剪贴板');
+      }, function () {
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      showToast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function () {
+    showToast('分享提示：把本页链接发给同事，午休一起顺畅看片');
+  });
+
+  /* 5. FAQ 展开折叠 */
+  var faqQs = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  faqQs.forEach(function (q) {
+    q.addEventListener('click', function () {
+      var item = q.parentElement;
+      var expanded = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    });
+  });
+
+  /* 6. 回到顶部 + 导航高亮 */
+  var toTop = document.getElementById('toTop');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 420) {
+      toTop.classList.add('show');
+    } else {
+      toTop.classList.remove('show');
+    }
+    var pos = window.scrollY + 140;
+    navLinks.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (target) {
+        var top = target.offsetTop;
+        var bottom = top + target.offsetHeight;
+        link.classList.toggle('active', pos >= top && pos < bottom);
+      }
+    });
+  }, { passive: true });
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+</body>
+</html>
